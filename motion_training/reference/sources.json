@@ -1,0 +1,49 @@
+{
+  "repository": "unitreerobotics/unitree_rl_lab",
+  "commit": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+  "purpose": "Read-only contract reference; not executed",
+  "files": [
+    {
+      "file": "README.upstream.md",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_lab/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/README.md",
+      "sha256": "87a0ca55d9896c74b6b6fa690a3795c6ebc1635e57d2d50f36d87fcfe7718a32",
+      "bytes": 5848
+    },
+    {
+      "file": "LICENSE.upstream",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_lab/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/LICENCE",
+      "sha256": "ff28cacaef7b9919a0fb905136cf4ccffba5191522bf5d024c4339932c0edc28",
+      "bytes": 11362
+    },
+    {
+      "file": "csv_to_npz.upstream.py",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_lab/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/scripts/mimic/csv_to_npz.py",
+      "sha256": "4a0851f45d9896125cd94cbd697dac2aeb2d008c35b7735c6488e261f73c7914",
+      "bytes": 12191
+    },
+    {
+      "file": "robots.upstream.py",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_lab/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py",
+      "sha256": "5bb4d9b8cabfde167b0f905d0cfa63a2d8a6ab0209077c4885997edbc25c6a62",
+      "bytes": 24164
+    },
+    {
+      "file": "tracking_env.upstream.py",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_lab/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab/unitree_rl_lab/tasks/mimic/robots/g1_29dof/gangnanm_style/tracking_env_cfg.py",
+      "sha256": "152dc889b04b2e10d831d7467632d2a5a9a392b8474f3691a97d36456b00c681",
+      "bytes": 11080
+    },
+    {
+      "file": "registration.upstream.py",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_lab/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab/unitree_rl_lab/tasks/mimic/robots/g1_29dof/gangnanm_style/__init__.py",
+      "sha256": "e879f64d41de6219610906cfb4daabb29de12f8a28143b72958dace46cd6934a",
+      "bytes": 453
+    },
+    {
+      "file": "ppo.upstream.py",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_lab/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab/unitree_rl_lab/tasks/mimic/agents/rsl_rl_ppo_cfg.py",
+      "sha256": "ec5869fd18041304fe5309cd5b6796d37fc1ba5e740cfe96fe20bc772241cb2e",
+      "bytes": 1043
+    }
+  ]
+}

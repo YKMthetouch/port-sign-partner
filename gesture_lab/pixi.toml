@@ -1,0 +1,26 @@
+[workspace]
+name = "g1-gesture-lab"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[dependencies]
+python = "3.11.*"
+
+[pypi-dependencies]
+mediapipe = "==1.2.3"
+
+[tasks]
+check = "python check_runtime.py"
+test = "python -m unittest discover -s tests -v"
+simulate = "python app.py --simulate"
+feedback-demo = "python feedback_demo.py"
+integration-check = "python integration_smoke.py"
+desk = "python desk.py --open"
+desk-check = "python desk_smoke.py"
+preflight = "python preflight.py --check-local-ip"
+dimos-desk = "python dimos_desk.py --open"
+dimos-check = "python dimos_smoke.py"
+camera = "python app.py --camera 0"
+benchmark = "python benchmark.py"
+

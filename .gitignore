@@ -1,0 +1,50 @@
+# Machine-local environments and authentication
+**/.pixi/
+**/.venv/
+**/.runtime/
+**/.local/
+**/.cache/
+**/__pycache__/
+*.pyc
+.env
+.env.*
+!*.env.example
+**/connection.local.json
+**/known_hosts
+*.pem
+id_rsa*
+id_ed25519*
+# Generated runs, captures, and on-site session records
+**/runs/
+notes/
+*.log
+# Generated dependency packaging
+**/build/
+**/dist/
+**/*.egg-info/
+# Downloaded model weights / simulator mesh assets
+gesture_lab/models/*.task
+gesture_lab/models/*.tflite
+integrations/local_speech/models/
+*.onnx
+*.STL
+*.stl
+*.usd
+# Release attachments are published separately
+_release_assets/
+gesture_lab/assets/audio/*.wav
+gesture_lab/assets/camera_guidance/*.wav
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+.downloads/
+*.zip
+*.mp4
+**/setup_check.json
+**/offline_test_result.json
+
+release_metadata/
+proposals/

@@ -1,0 +1,178 @@
+{
+  "id": "gmr_g1_29dof_xyzw",
+  "selection_mode": "explicit_only",
+  "applies_to_supplied_capsules": "unconfirmed",
+  "confirmation_required": [
+    "Exporter uses the pinned GMR unitree_g1 convention or an equivalent documented mapping",
+    "Distance scale and axes agree with the source profile"
+  ],
+  "repository": "https://github.com/YanjieZe/GMR",
+  "commit": "25f56db79ac411258b377b6d4ccba0c8ff3372ac",
+  "position_key": "root_pos",
+  "rotation_key": "root_rot",
+  "joint_key": "dof_pos",
+  "root_quaternion_order": "xyzw",
+  "joint_position_unit": "rad",
+  "joint_reference": "absolute_model_angle",
+  "root_position_unit_assumption": "m",
+  "coordinate_assumption": "right_handed_z_up_x_forward",
+  "joint_names": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "authored_gmr_joint_limits_rad": {
+    "left_hip_pitch_joint": [
+      -1.57,
+      1.57
+    ],
+    "left_hip_roll_joint": [
+      -0.5236,
+      1.57
+    ],
+    "left_hip_yaw_joint": [
+      -1.57,
+      1.57
+    ],
+    "left_knee_joint": [
+      -0.087267,
+      2.8798
+    ],
+    "left_ankle_pitch_joint": [
+      -0.87267,
+      0.5236
+    ],
+    "left_ankle_roll_joint": [
+      -0.2618,
+      0.2618
+    ],
+    "right_hip_pitch_joint": [
+      -1.57,
+      1.57
+    ],
+    "right_hip_roll_joint": [
+      -1.57,
+      0.5236
+    ],
+    "right_hip_yaw_joint": [
+      -1.57,
+      1.57
+    ],
+    "right_knee_joint": [
+      -0.087267,
+      2.8798
+    ],
+    "right_ankle_pitch_joint": [
+      -0.87267,
+      0.5236
+    ],
+    "right_ankle_roll_joint": [
+      -0.2618,
+      0.2618
+    ],
+    "waist_yaw_joint": [
+      -1.57,
+      1.57
+    ],
+    "waist_roll_joint": [
+      -0.52,
+      0.52
+    ],
+    "waist_pitch_joint": [
+      -0.52,
+      0.52
+    ],
+    "left_shoulder_pitch_joint": [
+      -3.0892,
+      1.149
+    ],
+    "left_shoulder_roll_joint": [
+      -0.6,
+      2.2515
+    ],
+    "left_shoulder_yaw_joint": [
+      -1.4,
+      2.0
+    ],
+    "left_elbow_joint": [
+      -1.0472,
+      1.7
+    ],
+    "left_wrist_roll_joint": [
+      -1.97222,
+      1.97222
+    ],
+    "left_wrist_pitch_joint": [
+      -1.61443,
+      1.61443
+    ],
+    "left_wrist_yaw_joint": [
+      -1.61443,
+      1.61443
+    ],
+    "right_shoulder_pitch_joint": [
+      -3.0892,
+      1.149
+    ],
+    "right_shoulder_roll_joint": [
+      -2.2515,
+      0.6
+    ],
+    "right_shoulder_yaw_joint": [
+      -2.0,
+      1.4
+    ],
+    "right_elbow_joint": [
+      -1.0472,
+      1.7
+    ],
+    "right_wrist_roll_joint": [
+      -1.97222,
+      1.97222
+    ],
+    "right_wrist_pitch_joint": [
+      -1.61443,
+      1.61443
+    ],
+    "right_wrist_yaw_joint": [
+      -1.61443,
+      1.61443
+    ]
+  },
+  "evidence": {
+    "root_quaternion_order": "fbx_offline_to_robot.upstream.py lines 156-158; data_loader.upstream.py line 11",
+    "joint_order": "motion_retarget.upstream.py returns MuJoCo configuration qpos; worldbody tree joint order in g1_mocap_29dof.xml",
+    "joint_position_unit": "g1_mocap_29dof.xml compiler angle=radian",
+    "distance_and_axes": "Model-scale/convention assumption requiring supplied-exporter confirmation; not encoded in capsule metadata"
+  },
+  "robot_execution_allowed": false,
+  "training_performed": false,
+  "assets_complete_for_model_loading": false,
+  "note": "Mesh files intentionally omitted; reference model is for named-joint and transform inspection only."
+}

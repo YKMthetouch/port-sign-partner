@@ -1,0 +1,19 @@
+{
+  "format": "g1_physics_model/v1",
+  "profile": "g1_23_arms10",
+  "path": "motion_training/reference/native23_pinned/g1_23dof.xml",
+  "sha256": "a57de7920966fef0f845130f0f44df76be6240770d3f0ce1ac5c6f0d1c6f2f76",
+  "mesh_manifest_path": "motion_training/reference/native23_pinned/mesh_manifest.json",
+  "mesh_manifest_sha256": "7c8d4a19dd9dc4ccda1b6f53444264b0c4a1c79b7cc8f1c6821654041d942d24",
+  "hand_model": "official_unitree_native23_wrist_roll_rubber_hand_convex",
+  "rubber_hand_collision_enabled": true,
+  "hardware_geometry_verified": false,
+  "source_repository": "https://github.com/unitreerobotics/unitree_mujoco",
+  "source_commit": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+  "source_xml_path": "notes/custom_arm_api/reference/overnight/model_g1_23dof.xml",
+  "source_xml_sha256": "a57de7920966fef0f845130f0f44df76be6240770d3f0ce1ac5c6f0d1c6f2f76",
+  "xml_bytes_unchanged": true,
+  "legacy_machine_type": 1,
+  "dexterous_hand_modelled": false,
+  "terminal_wrist_rubber_hand_body_mass_kg_per_side": 0.356929
+}

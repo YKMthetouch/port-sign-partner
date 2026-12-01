@@ -1,0 +1,18 @@
+{
+  "file": "efficientdet_lite0_int8.tflite",
+  "source": "https://huggingface.co/litert-community/MediaPipe-ObjectDetector-EfficientDet-Lite0/resolve/2c3b3e2fc45b9fddf8ef8ad03a63ca874458add6/efficientdet_lite0_int8.tflite",
+  "repository": "litert-community/MediaPipe-ObjectDetector-EfficientDet-Lite0",
+  "revision": "2c3b3e2fc45b9fddf8ef8ad03a63ca874458add6",
+  "sha256": "0720bf247bd76e6594ea28fa9c6f7c5242be774818997dbbeffc4da460c723bb",
+  "bytes": 4602795,
+  "license": "apache-2.0",
+  "verified_against_hub_sha256": true,
+  "official_documentation": "https://developers.google.com/edge/mediapipe/solutions/vision/object_detector",
+  "cpu_only": true,
+  "score_threshold": 0.5,
+  "category_allowlist": [
+    "person"
+  ],
+  "task": "MediaPipe ObjectDetector",
+  "real_G1_accuracy_evaluated": false
+}

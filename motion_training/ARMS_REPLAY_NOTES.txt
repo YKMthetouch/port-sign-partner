@@ -1,0 +1,116 @@
+CURRENT CANDIDATE, 2026-11-29: hand-aware 14-arm physics-trained output
+
+Dataset: motion_training/runs/arms14_demo_hand_v4
+Training/evidence: motion_training/runs/arms14_ppo_hand_v1
+Candidate library: motion_training/runs/arms14_ppo_hand_v1/exported/library.json
+Review summary: motion_training/runs/arms14_ppo_hand_v1/review_summary.json
+
+The replacement enables the official convex rubber-hand meshes for contact.
+XML plus every referenced mesh is hash-bound via artifact.physics_model.
+Mass, inertia, joint axes and limits are unchanged. Dex3/Inspire hands are not
+represented, and the installed physical hand model must still be identified.
+
+Clip1's non-signalling left shoulder pitch/roll changes by at most 6.02 degrees
+each, adding up to 5.44cm wrist displacement to the previous reference. The
+signalling right-arm reference, all other clips, source phases and durations
+are unchanged. Its left-wrist maximum source difference is now 16.9cm in the
+reference and 16.4cm in actual simulated tracking. Signalling wrists in clips
+1..4 are within 2.6cm maximum; both wrists in 6/7 are within 4.8cm maximum.
+
+An additional 524288 transitions / 5242880 physical substeps / 1280 PPO epochs
+trained all seven clips with this hand-enabled model. Full-clip tracking RMSE
+is 0.517 degrees, versus 1.730 degrees for zero-residual PD. All 56 baked-target
+domain replays pass with zero contact, including the hand meshes.
+
+Thirty-five acquisition/offset/cancel-hold/cancel-return hypothetical probes
+pass with the same model. Seven torque-off hypotheses fail. Real firmware
+handoff remains unknown. The substitute free-base ONNX controller still fails
+with all seven arm motions; positive static support margins do not override
+that result. No real command was sent, and this is not physical approval.
+
+HISTORICAL UPDATE: the previous 14-arm freeze below was withdrawn.
+The official 29-DOF XML disables both rubber-hand visual meshes for contact.
+An additional hand-enabled screen found clip1 left-hand/hip contact in all
+eight domains (other six motions passed). The old 56-pass result therefore
+excluded the hand exterior and must not be described as whole-hand clearance.
+Evidence: motion_training/runs/arms14_rubber_hand_probe_v1/hand_collision_evaluation.json
+Do not select the old 14-arm candidate for a supervised trial. The replacement
+has separate fresh training and replay evidence listed above; measured-rest
+alignment, controller state, labels and supervised hardware checks still apply.
+
+Historical 14-arm candidate and scope, prior to the added hand collision screen
+
+Candidate dataset: motion_training/runs/arms14_demo_ik_v5
+Trained run: motion_training/runs/arms14_ppo_ik_v1
+Hash-bound candidate library: motion_training/runs/arms14_ppo_ik_v1/exported/library.json
+The production configuration is owned separately; export does not register or send anything.
+
+This is six immutable supplied captures plus one explicitly derived STOP pose
+(source 2611280005_3, frame 486, right arm held; left common neutral).
+Source arm joint layout is still conditional GMR/Unitree-29 interpretation.
+The source clips, labels and physical hardware configuration require review.
+
+Data preparation preserves source gestures as excerpts, with wrist-priority IK,
+collision checks, paced neutral entry/return, and a common simulation neutral.
+Capture excerpts in original frames:
+  1:190..740, 2:390..1070, 3:340..870, 4:250..760, 6:700..1160, 7:230..510.
+Source files are never modified. Original source_phase is retained.
+The selected v5 retains the non-signalling arm trajectory. The separate v6
+inactive-wrist-orientation experiment was not adopted.
+
+Two PPO stages used real torque-driven MuJoCo integration:
+  arms14_ppo_v1: 524288 environment transitions, 5242880 physics substeps.
+  arms14_ppo_ik_v1: another 524288 transitions, initialized from v1's checkpoint.
+  Episode state is set at reset only; actual tracking uses mj_step and PD torque.
+  The fixed-chest model removes base/leg/waist DOFs at a declared neutral pose,
+  retaining original arm inertias and official convex collision geometry.
+  This does not train standing balance, walking, or G1 firmware.
+
+The exported frames are actual desired q commands from the learned policy
+rollout AFTER the command limiter. They are not raw capture q and not actual qpos.
+They use SDK arm order 15..28, 50Hz nominal, kp60/kd1.5/dq0/tau0.
+All frames pass the app's .5rad/s and 1rad/s^2 nominal command contract and
+return to their initial neutral. Real rest calibration remains necessary.
+
+The selected run's replay/ directory contains 56 fresh open-loop simulations:
+  seven motions x nominal independent seed, initial +/- .05rad, mass +/-10%,
+  gain +/-10%, fixed24ms target holds, and seeded20/22/24ms hold jitter.
+All passed the stated fixed-chest screening criteria without self contact.
+Uneven-period command finite-difference acceleration is reported separately:
+it is not falsely called the same as nominal 50Hz acceleration.
+
+Handoff evidence is conditional. Two-second release under hypothetical pose
+hold or rest-return controllers passes the model probes; torque-off cases fail.
+Neither branch is the actual G1 firmware. Contact-free motion tracking does
+not establish release safety or approve real hardware execution.
+
+standing/ preserves free-base failures with static PD and a pinned official
+velocity ONNX policy used as a substitute lower-body controller. That policy
+stands at neutral but falls with the arm motions; it is not built-in firmware.
+balance_load/ separately records positive static support/nominal ZMP margins
+under two-flat-feet and stationary-lower-body assumptions. These do not override
+the failed dynamic trials or prove real standing safety.
+
+fidelity/ contains matched-time raw/reference/command/actual comparisons.
+The signalling hands are close to the supplied movement after correction;
+the non-signalling left arm of clip1 still has a maximum ~14cm model-space
+difference. No claim that this deviation is mathematically unavoidable is made.
+Source wrist origin is outside body hulls at frame263; hand geometry overlaps
+the hip slightly, and joint-space smoothing/path repair can enlarge the change.
+
+Use the isolated Python, not the robot SDK environment:
+  integrations/motion_rl/.venv/Scripts/python.exe
+Additional installed dependencies are pinned in requirements_arms_extra.lock.txt.
+Base package/model provenance remains under integrations/motion_rl.
+No Isaac, Windows feature, robot OS, SDK mode, or robot transport is changed.
+
+Examples (write to a NEW output directory; existing evidence is preserved):
+  python motion_training/arms_replay.py --dataset <dataset> --run <run> --output <new_replay>
+  python motion_training/arms_handoff.py --run <run> --output <new_handoff>
+  python motion_training/arms_balance_load.py --run <run> --output <new_load_report>
+  python -m unittest discover -s motion_training/rl_tests -p "test_arms*.py" -v
+
+Rejected/intermediate datasets under arms14_dataset_ik_v* retain valid node
+caches but may lack dataset.json because whole-path pacing/clearance failed.
+They must not be used as executable trajectories. Only hash-bound exported
+artifacts from a completed replay are candidates, and all remain hardware-unverified.

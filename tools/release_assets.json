@@ -1,0 +1,31 @@
+{
+  "repository": "YKMthetouch/port-sign-partner",
+  "tag": "v0.1.0-hackathon",
+  "assets": {
+    "app-assets": {
+      "file": "app-assets.zip",
+      "bytes": 29432210,
+      "sha256": "080b25f394e56e9567728ad62d2249ea37384050ebac1c3869a7094f853acc5b"
+    },
+    "motion-data": {
+      "file": "motion-data.zip",
+      "bytes": 1924160,
+      "sha256": "87ea9f5e5b2e9dc7fb49ef1527a5aaf41c91f7fa1cfba141a964bfd8d7982863"
+    },
+    "presentation": {
+      "file": "presentation.zip",
+      "bytes": 12843167,
+      "sha256": "19cded9fbcab072c42cb2317859572e8f8a4333ce475d5a73e47fad13a0e1798"
+    },
+    "simulation-assets": {
+      "file": "simulation-assets.zip",
+      "bytes": 12303428,
+      "sha256": "8a84bc1b9dfa683d6e5f0562294da355edbe60c08938531ed1ed5a57bd45d94f"
+    },
+    "training-results": {
+      "file": "training-results.zip",
+      "bytes": 53501339,
+      "sha256": "b96f0c9012e1d81acc9cc054ceee4ebec284a5f94ffcd5a00ca615d2907056f5"
+    }
+  }
+}

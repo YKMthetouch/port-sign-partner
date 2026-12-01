@@ -1,0 +1,40 @@
+{
+  "voice": "Microsoft Haruka Desktop",
+  "rate": 3,
+  "format": "PCM 16-bit mono 16000 Hz",
+  "playback_performed": false,
+  "clips": [
+    {
+      "file": "camera_next_neutral.wav",
+      "duration_seconds": 1.6534,
+      "channels": 1,
+      "sample_rate": 16000,
+      "sample_width_bytes": 2,
+      "sha256": "8d7eaf29d6db14a34f3261cb5689cc1c027e829674aa50e6d35af18a06abb041"
+    },
+    {
+      "file": "camera_ready.wav",
+      "duration_seconds": 1.2311,
+      "channels": 1,
+      "sample_rate": 16000,
+      "sample_width_bytes": 2,
+      "sha256": "c4e9d84295db05e8c642c1a12167dafa4cca26636eed4f3072aaf7900c256b9c"
+    },
+    {
+      "file": "camera_tracking_lost.wav",
+      "duration_seconds": 2.183,
+      "channels": 1,
+      "sample_rate": 16000,
+      "sample_width_bytes": 2,
+      "sha256": "5160422012090ba72dcefbf6a307b7ddeb6dce0c75bf551dda0bf1fcfb1b90a5"
+    },
+    {
+      "file": "camera_wait_neutral.wav",
+      "duration_seconds": 1.9015,
+      "channels": 1,
+      "sample_rate": 16000,
+      "sample_width_bytes": 2,
+      "sha256": "532a5941ce29a0ab8312edfb618298166b42c8a4271da17d0f96ba06ce2b066e"
+    }
+  ]
+}

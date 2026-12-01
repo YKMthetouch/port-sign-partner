@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="desk-token" content="__DESK_TOKEN__">
+  <meta name="color-scheme" content="light">
+  <title>港の合図パートナー | G1 Gesture Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="brand"><p class="eyebrow">KITAKYUSHU · PHYSICAL AI HACKATHON</p><h1>港の合図パートナー</h1></div>
+    <div class="header-status"><span id="mode-badge" class="badge badge-neutral">動作モード未取得</span><span id="connection-badge" class="connection"><i></i>接続を確認中</span></div>
+  </header>
+
+  <main>
+    <div id="connection-error" class="banner banner-danger" role="alert" hidden>アプリとの接続が切れました。確認操作を停止しています。</div>
+    <div id="action-error" class="banner banner-warning" role="alert" hidden></div>
+    <div id="runtime-error" class="banner banner-warning" role="alert" hidden></div>
+    <div id="operator-warning" class="banner banner-warning" role="alert" hidden>動作の結果を確認する必要があります。機体の状態を確認するまで再開しないでください。</div>
+
+    <div class="intro"><div><h2>人の合図を受け取り、動きと声で伝える。</h2><p id="intro-flow">カメラ・文字・音声から合図を受け付けます。復唱と設定された応答モーションへ進む前に、現在の動作モードを確認します。</p></div><p id="scope-label" class="scope-label"><span class="small-dot"></span>動作モードを取得中</p></div>
+
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="panel-heading"><div><p class="section-kicker">01 · INPUT</p><h2 id="input-title">合図を読み取る</h2></div><span id="source-badge" class="badge badge-neutral">入力待ち</span></div>
+        <p id="handsign-instructions" class="handsign-instructions" hidden>腕と腰を映し、両腕を楽に下ろす → 「合図をどうぞ」を聞いて合図を1つ出す → 復唱を聞く → 次の合図の前に両腕を下げる。確認ボタンは不要です。</p>
+
+        <div class="camera-controls">
+          <label>合図の種類<select id="camera-scheme"><option value="crane" selected>港湾ポーズ · 方向・停止・完了</option><option id="camera-legacy-option" value="demo">従来の腕上げデモ（別起動）</option></select></label>
+          <label>PCカメラ<select id="camera-index"><option value="0">PCカメラ 0</option><option value="1">PCカメラ 1</option><option value="2">PCカメラ 2</option></select></label>
+          <label>認識モデル<select id="camera-model"><option value="lite">Lite · 軽量</option><option value="full">Full · 標準</option></select></label>
+          <label class="check-label mirror-label"><input id="mirror" type="checkbox" checked>鏡像表示</label>
+          <button id="camera-start" class="button button-outline" disabled>カメラを開始</button>
+          <button id="camera-stop" class="button button-subtle" hidden disabled>カメラを止める</button>
+          <button id="quick-stop" class="button button-danger" disabled>アプリの再生を中断</button>
+        </div>
+        <div class="preview" id="preview">
+          <img id="camera-frame" alt="PCカメラのプレビュー。左右の表示は設定に従います。" hidden>
+          <div class="preview-placeholder" id="preview-placeholder">
+            <div class="preview-symbol" id="preview-symbol" aria-hidden="true">
+              <svg viewBox="0 0 140 140" fill="none"><rect x="22" y="36" width="96" height="70" rx="16" stroke="currentColor" stroke-width="3"/><path d="m46 36 8-12h32l8 12" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="70" cy="71" r="21" stroke="currentColor" stroke-width="3"/><path d="M32 116h76" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <strong id="preview-title">カメラを開始してポーズを読み取る</strong>
+            <p id="preview-description">文字・音声でも同じ合図を入力できます。動作モードは取得後に表示します。</p>
+          </div>
+          <div class="preview-top"><span class="preview-tag" id="preview-tag">LOCAL PREVIEW</span><span id="camera-performance"></span></div>
+          <div class="preview-bottom"><span><i class="privacy-dot"></i>録画・外部送信なし</span><span id="people-count"></span></div>
+        </div>
+
+        <div class="recognition"><div><span class="label">現在の認識</span><strong id="recognized-signal">—</strong></div><div class="confidence"><span id="confidence-text">骨格の信頼度 —</span><div class="meter" role="meter" aria-label="骨格の信頼度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="confidence-meter"><span id="confidence-bar"></span></div></div></div>
+
+
+        <p id="camera-arming-status" class="camera-arming-status" role="status">カメラに向かって合図のポーズをどうぞ。同じ合図を繰り返すときは一度腕を下げてください。</p>
+        <div class="camera-controls"><label class="check-label"><input id="camera-guidance-enabled" type="checkbox" checked>準備のタイミングをPCから音声案内</label><button id="camera-guidance-repeat" class="button button-subtle">今の準備状況を聞く</button></div>
+        <p id="camera-guidance-status" class="help-text" role="status">カメラが姿勢を捉えたら、短い「合図をどうぞ」の声で案内します。最初の合図の前に腕を下げる操作は不要です。</p>
+        <p id="camera-source-detail" class="help-text">合図の入力はこのPCのカメラです。カメラに正面を向き、腕と腰が映る位置でポーズを出してください。G1カメラ・LiDARは下のセンサー欄で確認できます。</p>
+        <details id="crane-reference-help" class="crane-reference-help" open><summary id="crane-reference-summary">ポーズの出し方</summary><ul id="crane-reference-list"><li>左移動：右手を腰に添え、左腕を左へ向ける</li><li>右移動：左手を腰に添え、右腕を右へ向ける</li><li>巻き上げ：左手を腰に添え、右腕を上へ向ける</li><li>巻き下げ：両腕を斜め下へ開き、ハの字にする</li><li>停止：両腕を上げ、両手は離す</li><li>作業完了：両腕で頭上に丸を作る</li></ul><p id="crane-reference-note">ポーズを少し保ってください。両腕上げは「停止」と復唱して急停止用モーションへ進みます。</p></details>
+        <p id="camera-scheme-help" class="mirror-help">提供モーションを基準に7合図の候補を読み取ります。対応する学習成果と再生条件は「独自モーションの実機準備」で確認できます。</p>
+        <p id="camera-notice" class="mirror-help" hidden role="status"></p><p id="camera-notice-audio" class="mirror-help" role="status"></p>
+        <p id="camera-error" class="inline-error" role="status" hidden></p>
+        <p class="mirror-help">鏡像は表示だけの設定です。合図の意味やクレーンの移動方向を反転しません。</p>
+
+        <div id="demo-section" class="demo-section" hidden>
+          <div class="subheading"><h3>カメラなしで試す</h3><span>デモ入力</span></div>
+          <div class="signal-grid" role="group" aria-label="デモ合図を選択">
+            <button class="signal-button" data-signal="CALL" disabled><svg viewBox="0 0 100 108" fill="none" aria-hidden="true"><circle cx="50" cy="20" r="10"/><path d="M50 33v35m0-30L25 6m25 32 22 38M50 68 33 96m17-28 17 28"/></svg><strong>右腕を上げる</strong><span>G1も右腕を上げる</span><small>POSE 01</small></button>
+            <button class="signal-button" data-signal="DONE" disabled><svg viewBox="0 0 100 108" fill="none" aria-hidden="true"><circle cx="50" cy="20" r="10"/><path d="M50 33v35m0-30L25 6m25 32L75 6M50 68 33 96m17-28 17 28"/></svg><strong>両腕を上げる</strong><span>G1も両腕を上げる</span><small>POSE 02</small></button>
+            <button class="signal-button observation-only" data-signal="HOLD" disabled><svg viewBox="0 0 100 108" fill="none" aria-hidden="true"><circle cx="50" cy="20" r="10"/><path d="M50 33v35M10 42h80M50 68 33 96m17-28 17 28"/></svg><strong>両腕を水平に</strong><span>認識のみ・G1は動かない</span><small>OBSERVE ONLY</small></button>
+          </div>
+          <button id="demo-neutral" class="button button-subtle neutral-button" disabled>両腕を下げる・中立に戻す</button>
+          <p class="help-text">選んだ合図は保持されます。再度試すときは、いったん中立に戻してください。</p>
+        </div>
+      </section>
+
+      <div class="response-column">
+        <section class="panel response-panel" aria-labelledby="response-title">
+          <div class="panel-heading"><div><p id="response-kicker" class="section-kicker">02 · CONFIRM & MATCH</p><h2 id="response-title">声と姿勢で返す</h2></div><span id="phase-badge" class="badge badge-neutral">待機中</span></div>
+          <div class="persona-controls"><label for="persona">パートナーの話し方</label><select id="persona"><option value="standard">標準 · はっきり案内</option><option value="gentle">やわらか · 落ち着いて案内</option><option value="kansai">関西弁 · 親しみのある案内</option></select><div class="voice-selects"><label for="voice">声<select id="voice"><option value="metan">四国めたん</option></select></label><label for="speech-rate">話す速さ<select id="speech-rate"><option value="normal">ふつう</option></select></label></div><p id="voice-credit" class="voice-credit"></p><p id="persona-status">新しいセッションから反映します。</p><p class="voice-help">話し方は言い回し、声は話者を選びます。準備が済んだ声だけ利用できます。</p></div>
+      <div class="custom-motion-flow"><h3>現在の受付・再生状況</h3><p id="custom-motion-flow-status" role="status">まだ状態を取得していません。</p><p id="custom-motion-flow-detail" class="help-text"></p><div id="custom-motion-progress" hidden><progress id="custom-motion-progress-bar" max="1" value="0" aria-label="学習済み軌跡の処理位置"></progress><p id="custom-motion-progress-text" class="help-text"></p></div><p id="custom-motion-flow-reason" class="help-text"></p></div>
+          <div id="perimeter-summary" class="perimeter-summary"><h3>周囲のセンサー</h3><p id="perimeter-summary-status" role="status">センサー表示はまだ開始していません。</p><p class="help-text">人数とLiDARの最近点は別々の観測です。人までの距離・接近速度は未計測です。</p><a href="#sensor-title">G1カメラ・LiDARの表示と開始操作へ</a></div>
+        <div class="session-controls"><div><button id="stop" class="button button-danger" disabled>アプリの再生を中断</button><button id="restart" class="button button-subtle" disabled>設定を反映・新しいセッション</button></div><p>再生の中断は、機体の非常停止操作とは別です。</p></div>
+          <details id="legacy-response-details" class="legacy-response-details" hidden><summary>従来の腕上げデモ・確認手順</summary>
+          <ol class="stepper" aria-label="応答の進行状況"><li data-step="0"><span>1</span>認識</li><li data-step="1"><span>2</span>復唱</li><li data-step="2"><span>3</span><em id="confirmation-step-label">内容確認</em></li><li data-step="3"><span>4</span>姿勢を返す</li><li data-step="4"><span>5</span><em id="result-step-label">結果確認</em></li></ol>
+          <div class="proposal-card" id="proposal-card">
+            <span class="proposal-eyebrow" id="proposal-eyebrow">合図を待っています</span>
+            <div class="proposal-name" id="proposal-name">準備ができたら<br>合図をどうぞ</div>
+            <div id="pose-match" class="pose-match" hidden><div><span id="input-pose-symbol" class="pose-symbol" aria-hidden="true"></span><small>人の合図</small></div><span class="pose-arrow" aria-hidden="true">→</span><div><span id="output-pose-symbol" class="pose-symbol" aria-hidden="true"></span><small>G1が返す姿勢</small></div><p id="pose-match-caption"></p></div>
+            <p id="workflow-message" aria-live="polite">同じ合図を少しの間保持すると、復唱を始めます。</p>
+            <div id="deadline" class="deadline" hidden><span>確認までの残り時間</span><strong id="deadline-seconds">—</strong></div>
+          </div>
+          <div id="decision-buttons" class="decision-buttons"><button id="confirm" class="button button-confirm" disabled><span>はい、合っています</span><kbd>Y</kbd></button><button id="reject" class="button button-outline" disabled><span>いいえ、訂正します</span><kbd>N</kbd></button></div>
+          <button id="cancel" class="button button-text cancel-button" disabled>今回の確認を取り消す</button>
+          <p id="confirmation-help" class="help-text decision-help">復唱後に確認できます。入力欄や選択欄の外側の余白をクリックし、確認待ちになったら合図を保ったまま半角Yを1回押してください。</p>
+          <div id="result-review" class="result-review" hidden aria-live="polite"><p class="section-kicker">HUMAN RESULT CHECK</p><h3 id="result-review-title">動作の結果を確認</h3><p id="result-review-description"></p><div class="result-buttons"><button id="review-accept" class="button button-confirm" disabled>同じ姿勢・腕の復帰を確認</button><button id="review-reject" class="button button-outline" disabled>違う動き・戻っていない</button></div><p id="result-review-status" class="help-text"></p></div>
+          <div class="local-audio"><label class="check-label"><input id="local-audio" type="checkbox" disabled><span>PCで復唱を再生</span></label><span class="small-badge">PC内テストのみ</span><p id="audio-status">OFF · G1からの発話ではありません</p></div>
+          <div class="response-note"><span class="info-icon" aria-hidden="true">i</span><p>画面の受付表示は、実際の音声・身体動作の完了を示しません。</p></div>
+          </details>
+        </section>
+
+        <section class="panel history-panel" aria-labelledby="history-title"><div class="panel-heading compact"><div><p class="section-kicker">03 · ACTIVITY</p><h2 id="history-title">やり取りの記録</h2></div><span id="event-count" class="muted small">0件</span></div><ol id="event-list" class="event-list"><li class="empty-event">まだ記録はありません。</li></ol><details class="technical-details"><summary>接続状態・詳細ログ</summary><dl class="technical-status"><dt>接続先</dt><dd id="backend-detail">未確認</dd><dt id="result-detail-label">人の結果確認</dt><dd id="result-detail">未確認</dd><dt>ログ</dt><dd id="log-path">—</dd></dl><pre id="event-detail">イベントを待っています。</pre></details></section>
+
+
+      </div>
+    </div>
+
+    <section class="panel command-panel" aria-labelledby="command-title">
+      <div class="panel-heading"><div><p class="section-kicker">TEXT & VOICE · LOCAL</p><h2 id="command-title">文字・音声で合図を伝える</h2></div><span id="command-badge" class="badge badge-neutral">指示待ち</span></div>
+      <div class="command-workspace">
+        <div class="command-input"><label for="command-text">一度に1つの指示</label><textarea id="command-text" rows="2" maxlength="500" placeholder="例：巻き上げてください / 右へ移動してください / 作業完了です"></textarea>
+          <div class="command-actions"><button id="command-send" class="button button-confirm" disabled>文字で送る</button><button id="voice-toggle" class="button button-outline" disabled>音声で入力</button></div>
+          <p id="voice-input-status" class="command-status" role="status">音声入力の準備状態を確認中です。</p><p id="command-input-help" class="help-text">音声はクリックしたときだけ最大10秒録音し、このPCで文字にします。文字起こし後は定型指示として送信します。</p>
+          <p class="help-text">音声では、次の例のように一文で話してください。短い単語は聞き取りが不安定です。文字入力では「巻き上げ」などの短い語も使えます。</p>
+          <ul id="voice-phrase-examples" class="command-examples"><li>左へ移動してください</li><li>右へ移動してください</li><li>巻き上げてください</li><li>巻き下げてください</li><li>停止してください</li><li>緊急停止してください</li><li>作業完了です</li></ul>
+          <p id="stop-command-help" class="help-text">待機中の「停止」「急停止」はクレーンへ伝える腕の合図です。案内・再生中に受け付けると、その処理を中断します。いつでも中断する場合は「ロボット停止」「再生を中止」、または赤い中断ボタンを使ってください。機体の非常停止操作は別です。</p>
+          <div id="locomotion-panel" class="voice-transcript" aria-labelledby="locomotion-title">
+            <strong id="locomotion-title">G1本体の移動 · 文字・音声のみ</strong>
+            <p id="locomotion-status" class="help-text" role="status">機体移動の起動設定を確認しています。</p>
+            <p class="help-text">機体を移動させる指示には「G1」を付けます。「右へ移動」だけなら、これまでどおりクレーンへの合図です。カメラのポーズから機体は歩きません。</p>
+            <ul id="locomotion-examples" class="command-examples"><li>G1、前へ20センチ</li><li>G1、右へ30度旋回</li><li>G1、停止</li></ul>
+            <p id="locomotion-detail" class="help-text"></p>
+            <p id="locomotion-reason" class="help-text"></p>
+            <p id="locomotion-limits" class="help-text"></p>
+            <p id="locomotion-scope" class="help-text">距離・角度は速度×時間による目安で、移動量の実測ではありません。G1センサーを使った障害物回避はありません。歩行時は機体から3m以上離れ、スタッフ立会いの稼働範囲で使います。</p>
+          </div>
+          <div id="voice-transcript-box" class="voice-transcript" hidden><span class="label">聞き取った内容</span><p id="voice-transcript"></p></div>
+        </div>
+        <div class="command-result" aria-live="polite"><p class="section-kicker">受け付けた指示</p><strong id="command-intent">まだ指示はありません</strong><p id="command-result-status"></p><p id="command-echo"></p><p id="command-warning"></p><p id="command-reason" class="help-text"></p><p id="command-audio-status" class="help-text">音声の案内先は、受け付けた指示ごとに表示します。</p></div>
+      </div>
+    </section>
+
+    <section class="panel custom-motion-panel" aria-labelledby="custom-motion-title">
+      <div class="panel-heading"><div><p id="custom-motion-kicker" class="section-kicker">MOTION · READ ONLY</p><h2 id="custom-motion-title">モーションの対応</h2></div><span id="custom-motion-badge" class="badge badge-neutral">未取得</span></div>
+      <p id="custom-motion-message" class="custom-motion-message" role="status">合図と提供データ、学習済みの軌跡、実機の構成を照合します。</p>
+      <div class="custom-motion-table-wrap"><table class="custom-motion-table"><thead><tr><th scope="col">合図</th><th id="custom-motion-source-heading" scope="col">対応する動作</th><th scope="col">実行経路・機体構成</th><th scope="col">準備状況</th></tr></thead><tbody id="custom-motion-rows"></tbody></table></div>
+
+      <p id="custom-motion-note" class="custom-motion-note">現在選択されているモーションと、その対応を確認できます。収録内容・学習結果の詳細は下の欄に表示します。</p>
+    </section>
+
+    <section id="sensor-panel" class="panel sensor-panel" aria-labelledby="sensor-title">
+      <div class="panel-heading"><div><p class="section-kicker">G1 SENSORS · READ ONLY</p><h2 id="sensor-title">G1のカメラ・LiDAR</h2></div><span id="sensor-badge" class="badge badge-neutral">未接続</span></div>
+      <div class="sensor-controls"><label for="sensor-mode">開始する入力<select id="sensor-mode"><option value="mock" selected>模擬データ</option><option id="sensor-live-option" value="live">G1実機 · 読み取り</option></select></label><button id="sensor-start" class="button button-outline" disabled>センサー表示を開始</button><button id="sensor-stop" class="button button-subtle" disabled>センサー表示を止める</button></div>
+      <p id="sensor-transport-status" class="sensor-note">受信経路はまだ取得していません。</p>
+      <p id="sensor-warning" class="sensor-warning" role="status">センサー表示は手動で開始します。</p>
+      <p id="sensor-warning-audio" class="sensor-note" role="status"></p>
+      <details id="sensor-diagnostics" class="sensor-diagnostics"><summary>受信できないとき：ROS環境・点群トピックの候補</summary><p id="sensor-diagnostics-status" role="status">実機の診断候補は未取得です。表示開始だけではデータ受信を確認したことにはなりません。</p><p id="sensor-diagnostics-error" class="help-text"></p><div class="sensor-diagnostic-columns"><div><h3>ROS環境 · ros_setup</h3><ul id="sensor-ros-setups"><li>候補は未取得です。</li></ul></div><div><h3>PointCloud2 · lidar_topic</h3><ul id="sensor-pointcloud-topics"><li>候補は未取得です。</li></ul></div></div><p id="sensor-diagnostic-copy-status" class="help-text" role="status"></p><ol class="sensor-config-steps"><li>センサー表示を止めます。<code>integrations/g1_sensor_ssh/config.example.json</code> を同じフォルダの <code>config.onsite.json</code> へコピーします。</li><li>候補を担当者と照合し、コピーした設定の <code>ros_setup</code> と <code>lidar_topic</code> に選んだ値を入れます。「設定値をコピー」は引用符付きの文字列だけをコピーします。候補はLiDAR機種の確定情報ではありません。</li><li>その設定ファイルを起動時の <code>-SensorConfig</code> へ指定し直し、センサー表示を開始します。画面の取得元・実際の映像／点群・更新時刻を確認します。</li></ol><p class="help-text">この欄は診断の表示と値のコピーだけです。設定ファイルの書き換え、ROS環境やトピックの自動選択、ストリームの自動開始は行いません。SDK経路ではSSH用設定の対象外です。</p></details>
+      <div class="sensor-workspace">
+        <div><h3>G1カメラ</h3><div class="sensor-preview"><img id="sensor-frame" alt="G1カメラの受信映像。PCカメラとは別の入力です。" hidden><p id="sensor-camera-placeholder">映像は未受信です。</p></div><p id="sensor-camera-status" class="sensor-status">未受信</p><p id="sensor-people" class="help-text">人数は未取得です。</p></div>
+        <div><h3>LiDARの平面表示</h3><canvas id="sensor-cloud" width="640" height="360" aria-label="LiDAR点群の平面表示。センサー座標で向きは未校正です。"></canvas><p id="sensor-lidar-status" class="sensor-status">点群は未受信です。</p><p id="sensor-distance" class="help-text">距離は未取得です。</p><p class="help-text">±5m · センサー座標・向き未校正。点群の各点を人とはみなしません。</p></div>
+      </div>
+      <p class="sensor-note">カメラは最大3fps。SDK経路は画像取得APIの反復、SSH経路は機内カメラと既存ROS2点群の読み取りです。点群は最大512点へ間引きます。新しい実機ライブ受信は未検証です。PCカメラとは別の入力で、人数とLiDAR距離の対応付けや自動停止は行いません。人への距離・接近速度はまだ算出していません。</p>
+    </section>
+
+    <details class="review-fold"><summary>学習・物理再生検証の詳細を見る</summary>
+    <section class="panel training-panel" aria-labelledby="training-title">
+      <div class="panel-heading"><div><p class="section-kicker">REINFORCEMENT LEARNING · READ ONLY</p><h2 id="training-title">強化学習の実施状況</h2></div><span id="training-badge" class="badge badge-neutral">未取得</span></div>
+      <div class="training-controls"><button id="training-refresh" class="button button-outline" disabled>学習状況を更新</button><span id="training-updated">まだ状況を取得していません。</span></div>
+      <p id="training-message" class="training-message" role="status">学習ログの状況を表示します。この画面から学習や機体操作は開始しません。</p>
+      <p class="training-source-note">上の収録モーションと仮定モデルの骨格図は、学習結果ではありません。実際の学習更新と評価結果は、ここで別に表示します。</p>
+      <div id="training-content" class="training-content" hidden>
+        <p id="training-objective" class="training-objective"></p><p id="training-scope" class="training-scope"></p><p id="training-performed" class="training-performed"></p>
+        <dl class="training-progress"><div><dt>更新回数 · 実績</dt><dd id="training-updates-done">未取得</dd></div><div><dt>更新回数 · 予定</dt><dd id="training-updates-planned">未設定</dd></div><div><dt>環境ステップ · 実績</dt><dd id="training-env-steps">未取得</dd></div><div><dt>経過時間</dt><dd id="training-elapsed">未取得</dd></div></dl>
+        <div class="training-results"><div><h3 id="training-evaluation-title">評価</h3><p id="training-evaluation-summary" class="help-text"></p><dl id="training-metrics" class="training-metrics"></dl></div><div><h3>保存された成果物</h3><ul id="training-artifacts" class="training-artifacts"></ul></div></div>
+        <h3 class="training-limit-title">今回の条件・未検証の範囲</h3><ul id="training-limitations" class="training-limitations"></ul><p class="training-robot-note">学習更新やシミュレーション評価は、G1実機での再生・バランス・安全性の確認を意味しません。実機実行は未接続です。</p>
+      </div>
+    </section>
+    </details>
+
+    <details class="review-fold"><summary>元の収録データを確認する（実機への送信なし）</summary>
+    <section class="panel motion-panel" aria-labelledby="motion-title">
+      <div class="panel-heading"><div><p class="section-kicker">RECORDED MOTION · LOCAL REVIEW</p><h2 id="motion-title">収録モーション</h2></div><span class="badge badge-neutral">実機実行は未接続</span></div>
+      <div class="motion-controls"><button id="motion-refresh" class="button button-outline" disabled>一覧を更新</button><label for="motion-select">収録ファイル<select id="motion-select" disabled><option value="">一覧を更新してください</option></select></label><button id="motion-load" class="button button-outline" disabled>記録を読み込む</button></div>
+      <p id="motion-status" class="motion-status" role="status">motionフォルダの記録を読み込んで確認できます。自動では再生しません。</p>
+      <ul id="motion-list" class="motion-list" aria-label="収録ファイルの取り込み状態"></ul>
+      <div id="motion-preview" class="motion-preview" hidden>
+        <p id="motion-summary" class="motion-summary"></p><p id="motion-interpretation" class="help-text">単位・関節順未確認。記録値の表示で、G1の身体動作の再現ではありません。</p>
+        <div class="motion-timeline"><button id="motion-play" class="button button-outline" disabled>PC内で再生</button><label for="motion-seek">表示フレーム<input id="motion-seek" type="range" min="0" max="0" step="1" value="0" disabled></label><output id="motion-time" for="motion-seek">—</output></div>
+        <div class="motion-kinematics"><h3>仮定したG1モデルの骨格図</h3><p id="motion-fk-status" class="help-text" role="status">この記録の骨格図はまだ読み込んでいません。</p><div id="motion-fk-views" hidden><p class="motion-fk-assumption">GMRの関節順・回転形式・単位を仮定した図です。この記録との一致は未確認です。<strong>No Physics</strong> · 重力・接触・バランス・実機動作の検証ではありません。</p><div class="motion-fk-charts"><div><h3>前面 · Y–Z</h3><canvas id="motion-fk-front" width="760" height="480" aria-label="仮定したG1モデルの前面Y-Z骨格図。実際のG1動作ではありません。"></canvas></div><div><h3>側面 · X–Z</h3><canvas id="motion-fk-side" width="760" height="480" aria-label="仮定したG1モデルの側面X-Z骨格図。物理シミュレーションではありません。"></canvas></div></div><p class="motion-fk-legend"><span class="motion-left">モデルの左側</span><span class="motion-right">モデルの右側</span><span>点はモデルの各部位・関節位置です。収録値と同じフレームを表示します。</span></p></div></div>
+        <div class="motion-charts"><div><h3>29個の記録値</h3><canvas id="motion-joints" width="760" height="320" aria-label="選択フレームの29個の記録値。番号はファイル内の列番号です。"></canvas><p class="help-text">番号はファイル内の列番号です。人体・G1の関節名はまだ割り当てていません。</p></div><div><h3>ルート位置の軌跡</h3><canvas id="motion-root" width="760" height="320" aria-label="ルート位置のX・Y記録値を表示します。座標方向と距離単位は未確認です。"></canvas><p class="help-text">X・Yの記録値を表示しています。座標方向・距離単位は未確認です。</p></div></div>
+        <details class="motion-values"><summary>このフレームの数値を見る</summary><pre id="motion-values"></pre></details>
+      </div>
+      <p class="motion-note">収録内容の確認用です。合図との対応・座標・関節順を確認してから変換と学習へ進みます。この再生から音声・G1・クレーンへ指示は送りません。</p>
+    </section>
+    </details>
+
+    <details class="review-fold"><summary>従来の作業提案・腕上げデモの設定</summary>
+    <section class="panel task-panel" aria-labelledby="task-title">
+      <div class="panel-heading"><div><p class="section-kicker">WORK INSTRUCTION</p><h2 id="task-title">どんな作業を手伝う？</h2></div><span id="task-badge" class="badge badge-neutral">作業提案を待っています</span></div>
+      <div class="task-workspace">
+        <div class="task-input">
+          <p class="task-lead">この会話のCodexへ、やってほしいことを伝えてください。届いた作業提案は右側で確認できます。</p>
+          <label for="task-instruction">会話に貼る指示文</label>
+          <textarea id="task-instruction" rows="3" maxlength="2000" placeholder="例：関西弁で港湾の合図支援を始めて。右腕と両腕の合図を受け付けて"></textarea>
+          <div class="task-copy-row"><button id="task-copy" class="button button-outline" disabled>指示文をコピー</button><span id="task-copy-status" role="status">コピーした文章を、この会話へ貼ってください。</span></div>
+          <p id="task-connection-status" class="task-connection-status">この欄からAIへ自動送信はしません。業務の相談はこの会話へ、定型の合図指示は下の文字・音声入力へどうぞ。</p>
+          <details class="task-manual"><summary>手動で作業内容を設定する</summary><p class="help-text">AIによる解釈を使わず、選んだ内容を提案として表示します。</p>
+            <label for="task-persona">話し方<select id="task-persona"><option value="standard">標準</option><option value="gentle">やわらか</option><option value="kansai">関西弁</option></select></label>
+            <div class="voice-selects"><label for="task-voice">声<select id="task-voice"><option value="metan">四国めたん</option></select></label><label for="task-speech-rate">話す速さ<select id="task-speech-rate"><option value="normal">ふつう</option></select></label></div><p id="task-voice-credit" class="voice-credit"></p>
+            <fieldset class="task-signals"><legend>受け付ける姿勢</legend><label class="check-label"><input id="task-call" type="checkbox" checked>右腕上げ</label><label class="check-label"><input id="task-done" type="checkbox" checked>両腕上げ</label></fieldset>
+            <button id="task-propose-manual" class="button button-outline" disabled>手動設定をプレビュー</button>
+            <p id="task-manual-status" class="help-text">入力を止めてから、新しい作業を提案できます。</p>
+          </details>
+        </div>
+        <div class="task-proposal" id="task-proposal" aria-live="polite">
+          <div id="task-plan-empty" class="task-plan-empty"><span aria-hidden="true">1 → 2 → 3</span><strong>作業内容をここで確かめます</strong><p id="task-empty-help">対象の姿勢・話し方・手順を見て、人が準備を承認します。承認だけではカメラやG1は動きません。</p></div>
+          <div id="task-plan-content" hidden><p id="task-plan-source" class="section-kicker"></p><h3>港湾の合図支援</h3><p id="task-plan-instruction" class="task-plan-instruction"></p><dl class="task-plan-details"><dt>対象</dt><dd id="task-plan-signals"></dd><dt>話し方</dt><dd id="task-plan-persona"></dd><dt>声・速さ</dt><dd id="task-plan-voice"></dd><dt>状態</dt><dd id="task-plan-status"></dd></dl><ol id="task-plan-steps" class="task-plan-steps"></ol><p id="task-plan-deadline" class="help-text"></p><div class="task-decision-buttons"><button id="task-accept" class="button button-confirm" disabled>この内容で準備する</button><button id="task-reject" class="button button-outline" disabled>この提案を見送る</button></div><p id="task-plan-next" class="help-text"></p></div>
+        </div>
+      </div>
+    </section>
+    </details>
+    <footer><strong id="footer-summary">港湾の合図 · 声と動きで伝える。</strong> 合図の意味・左右の対応と実機での応答は現地確認が必要です。クレーン本体の制御は行いません。<span>G1 GESTURE LAB · LOCAL WORKSPACE</span></footer>
+  </main>
+</body>
+</html>

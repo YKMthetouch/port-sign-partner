@@ -1,0 +1,61 @@
+{
+  "repository": "https://github.com/YanjieZe/GMR",
+  "commit": "25f56db79ac411258b377b6d4ccba0c8ff3372ac",
+  "purpose": "reference only; supplied capsules have not been confirmed to use this exporter",
+  "files": [
+    {
+      "file": "data_loader.upstream.py",
+      "url": "https://raw.githubusercontent.com/YanjieZe/GMR/25f56db79ac411258b377b6d4ccba0c8ff3372ac/general_motion_retargeting/data_loader.py",
+      "sha256": "d74e11486acafd8a30790da1285990a0db32036f4b1f4b708d922a16c2b2d71b",
+      "bytes": 737
+    },
+    {
+      "file": "params.upstream.py",
+      "url": "https://raw.githubusercontent.com/YanjieZe/GMR/25f56db79ac411258b377b6d4ccba0c8ff3372ac/general_motion_retargeting/params.py",
+      "sha256": "43610e0b4f32b8f5f9e8790c947f4e9a79805ee01d80eda594fabf3d8b48a46b",
+      "bytes": 4990
+    },
+    {
+      "file": "motion_retarget.upstream.py",
+      "url": "https://raw.githubusercontent.com/YanjieZe/GMR/25f56db79ac411258b377b6d4ccba0c8ff3372ac/general_motion_retargeting/motion_retarget.py",
+      "sha256": "5ec97cd4ebb6e3ce4fb525731ead381ccc3567eeb425a88a842688bed2f49718",
+      "bytes": 13402
+    },
+    {
+      "file": "fbx_offline_to_robot.upstream.py",
+      "url": "https://raw.githubusercontent.com/YanjieZe/GMR/25f56db79ac411258b377b6d4ccba0c8ff3372ac/scripts/fbx_offline_to_robot.py",
+      "sha256": "5bb5c75a52fb381ddbdc43abe6d2e0e216869b3c5fa37b85153eba5c6ec3ba4f",
+      "bytes": 5201
+    },
+    {
+      "file": "g1_mocap_29dof.xml",
+      "url": "https://raw.githubusercontent.com/YanjieZe/GMR/25f56db79ac411258b377b6d4ccba0c8ff3372ac/assets/unitree_g1/g1_mocap_29dof.xml",
+      "sha256": "85a25128d42ad3cc8dd071c089806a2773a59ee0689edcc646aeb0201ae8f4c8",
+      "bytes": 27122
+    },
+    {
+      "file": "g1_custom_collision_29dof.urdf",
+      "url": "https://raw.githubusercontent.com/YanjieZe/GMR/25f56db79ac411258b377b6d4ccba0c8ff3372ac/assets/unitree_g1/g1_custom_collision_29dof.urdf",
+      "sha256": "e2be8e6323c9af9b1e139f1ba6cfd405b0fa1f144e4fd137ef6c24680c114b2e",
+      "bytes": 38333
+    },
+    {
+      "file": "LICENSE.robot.upstream",
+      "url": "https://raw.githubusercontent.com/YanjieZe/GMR/25f56db79ac411258b377b6d4ccba0c8ff3372ac/assets/unitree_g1/LICENSE",
+      "sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+      "bytes": 1558
+    },
+    {
+      "file": "README.robot.upstream.md",
+      "url": "https://raw.githubusercontent.com/YanjieZe/GMR/25f56db79ac411258b377b6d4ccba0c8ff3372ac/assets/unitree_g1/README.md",
+      "sha256": "881f2db615b183cd4c4c99ab4f7062ba5ca29d73a8a99266a1ac04ff9b0b27c0",
+      "bytes": 2034
+    },
+    {
+      "file": "LICENSE.upstream",
+      "url": "https://raw.githubusercontent.com/YanjieZe/GMR/25f56db79ac411258b377b6d4ccba0c8ff3372ac/LICENSE",
+      "sha256": "c5a85c0b0012230739a0ab8f30eafba7f8ee7a1b29e025d01e27fa330298e522",
+      "bytes": 1055
+    }
+  ]
+}

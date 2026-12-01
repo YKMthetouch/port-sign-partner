@@ -1,0 +1,77 @@
+G1 offline physics RL environment -- installed 2026-11-28
+
+Python: integrations/motion_rl/.venv/Scripts/python.exe (Python 3.12)
+Model: integrations/motion_rl/models/unitree_g1/g1_29dof.xml
+Full dependency lock: requirements.lock.txt
+Recreate: powershell -File integrations/motion_rl/setup.ps1
+Verify: integrations/motion_rl/.venv/Scripts/python.exe integrations/motion_rl/check_setup.py
+
+Installed and verified
+  MuJoCo 3.3.7, Stable Baselines3 2.7.1, Gymnasium 1.2.2
+  PyTorch 2.8.0+cpu, NumPy 2.5.5
+  imageio 2.37.0, imageio-ffmpeg 0.6.0 (optional offline video output)
+  pip check: no broken requirements
+  setup_check.json: model dimensions and named joint/actuator/range mapping,
+  plus actual torque-driven mj_step response. This setup check is not training.
+
+Scope
+  This is isolated from C:/isaacsim, all previous Python environments, WSL,
+  and the robot SDK. The setup tools fetch only model assets and packages.
+  No DDS, robot transport, policy deployment, or hardware execution is present.
+  The original G1 model has a floating pelvis: nq=36, nv=35, nu=29.
+  Its 29 motor/hinge names match motion_training.motion_contract.JOINT_NAMES.
+  All joint references still require the explicit conditional GMR source
+  interpretation: the exporter for the supplied recording is not verified.
+
+Suggested initial constrained training experiment (trainer separate)
+  Remove the floating_base_joint in an in-memory XML copy only; retain the
+  original downloaded file. Set compiler.meshdir to the absolute meshes path.
+  Fix pelvis at 1.0m with suspended feet, gravity enabled (0,0,-9.81).
+  Keep all 29 simulated joints and inertial geometry. Track 17 waist/arm joints
+  with policy residuals over a documented PD baseline; hold 12 leg targets.
+  Use torque motors, named actuator mapping and official torque limits.
+  Write qpos/qvel only at reset. mj_step must advance every transition.
+  Report suspended-base scope: this does not learn standing balance, walking,
+  ground contact robustness, or whole-body floating-base motion reproduction.
+  Compare deterministic learned policy with zero-residual PD on identical
+  clips/seeds and report numerical regressions, not only a reward curve.
+  PPO updates/checkpoints and before/after evaluation are required evidence
+  of actual learning; the setup probe and kinematic video are not RL training.
+
+Model provenance
+  Official Unitree repository:
+  https://github.com/unitreerobotics/unitree_mujoco
+  Pinned commit: 1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d
+  Source model:
+  https://github.com/unitreerobotics/unitree_mujoco/blob/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/g1/g1_29dof.xml
+  39 files / 18,577,325 bytes: original 29DoF MJCF, referenced meshes, scene,
+  and BSD-3-Clause LICENSE. Per-file SHA256/URL in models/unitree_g1/sources.json.
+  No original assets are changed by check_setup.py.
+
+Resources at setup
+  CPU: AMD Ryzen 9 8940HX, 16 cores / 32 logical processors.
+  Physical RAM: about 31.2GiB total, 17.6GiB available at initial check.
+  RTX5060 Laptop: 8151MiB VRAM, 7899MiB free at initial check.
+  Disk C: 317.71GiB free at initial check.
+  Installed isolated directory size: about 3.41GiB (excluding shared pip cache).
+  Initial downloads were under 1GB; no CUDA or IsaacLab packages were added.
+  CPU Torch avoids a second CUDA runtime and is suitable for this small MLP
+  PPO/MuJoCo experiment. Four Torch threads are a reasonable starting bound.
+  Eight DummyVecEnv environments still step sequentially; they are not eight
+  parallel simulator processes. Subprocess speed should be measured, not assumed.
+
+Why not change the existing Isaac installation
+  Installed C:/isaacsim/VERSION: 6.0.1-rc.7+release.42383.32955d8d.gl.
+  No installed IsaacLab package was found in that directory during inspection.
+  Official IsaacLab v3.0.0-beta2.patch1 release explicitly adds IsaacSim 6.0.1
+  support, but the project's existing Unitree RL Lab references use IsaacLab2.3.
+  That integration needs a separate compatibility migration; it was not installed
+  or tested here. The current MuJoCo route establishes a genuine, bounded physics
+  training environment without changing the working Isaac Sim installation.
+  https://github.com/isaac-sim/IsaacLab/releases
+  https://isaac-sim.github.io/IsaacLab/v3.0.0-beta2/source/setup/installation/index.html
+
+Primary dependency documentation
+  https://mujoco.readthedocs.io/en/stable/python.html
+  https://stable-baselines3.readthedocs.io/en/v2.7.1/guide/install.html
+  https://download.pytorch.org/whl/cpu

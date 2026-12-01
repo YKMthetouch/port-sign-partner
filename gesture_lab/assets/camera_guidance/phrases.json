@@ -1,0 +1,26 @@
+{
+  "camera_wait_neutral": {
+    "file": "camera_wait_neutral.wav",
+    "voice": "haruka",
+    "speech_rate": "fast",
+    "text": "両手を楽に下げてください。"
+  },
+  "camera_ready": {
+    "file": "camera_ready.wav",
+    "voice": "haruka",
+    "speech_rate": "fast",
+    "text": "合図をどうぞ。"
+  },
+  "camera_next_neutral": {
+    "file": "camera_next_neutral.wav",
+    "voice": "haruka",
+    "speech_rate": "fast",
+    "text": "両手を下げてください。"
+  },
+  "camera_tracking_lost": {
+    "file": "camera_tracking_lost.wav",
+    "voice": "haruka",
+    "speech_rate": "fast",
+    "text": "腕と腰が映る位置にしてください。"
+  }
+}

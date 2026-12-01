@@ -1,0 +1,22 @@
+﻿[
+    {
+        "file":  "pose_landmarker_lite.task",
+        "source":  "https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Lite/resolve/105f65fd3484e46a25fe517a3722932d4392083c/pose_landmarker_lite.task",
+        "repository":  "litert-community/MediaPipe-PoseLandmarker-Lite",
+        "revision":  "105f65fd3484e46a25fe517a3722932d4392083c",
+        "sha256":  "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "bytes":  5777746,
+        "license":  "apache-2.0",
+        "verified_against_hub_sha256":  true
+    },
+    {
+        "file":  "pose_landmarker_full.task",
+        "source":  "https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Full/resolve/e356612f3ba14ec42a14f14d0d7d0a14d450de59/pose_landmarker_full.task",
+        "repository":  "litert-community/MediaPipe-PoseLandmarker-Full",
+        "revision":  "e356612f3ba14ec42a14f14d0d7d0a14d450de59",
+        "sha256":  "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad",
+        "bytes":  9398198,
+        "license":  "apache-2.0",
+        "verified_against_hub_sha256":  true
+    }
+]

@@ -1,0 +1,8 @@
+.pixi/
+__pycache__/
+*.pyc
+models/*.task
+assets/*.jpg
+runs/
+.local/
+

@@ -1,0 +1,47 @@
+{
+  "profile_id": "supplied_diagram_pose_temporal_provisional_v1",
+  "documentation_only_not_loaded_as_runtime_configuration": true,
+  "source": "User supplied diagram, interpreted from visible text and parent-agent description. Unclear preliminary touch/attention gestures are not checked.",
+  "recognizer": "crane_vision.CraneRecognizer",
+  "trained": false,
+  "real_recording_accuracy_evaluated": false,
+  "input": "Single subject MediaPipe Pose 33 normalized landmarks with anatomical identities, timestamp seconds, explicit people count. Nose, shoulders, elbows, wrists and hips must be visible and in frame.",
+  "coordinate_frame": "Positive x is signaller anatomical right; positive y points toward hips. Preview mirroring must preserve landmark identities. No camera-to-robot/load/world direction calibration exists.",
+  "candidate_only": true,
+  "intent_always": "UNKNOWN",
+  "execution_allowed_always": false,
+  "robot_action_always": null,
+  "confidence_meaning": "Minimum required landmark visibility/presence, not recognition probability or measured accuracy.",
+  "timing": {
+    "maximum_frame_gap_seconds": 0.3,
+    "history_window_seconds": 2.4,
+    "static_shape_hold_seconds": 0.5,
+    "candidate_stability_after_first_matching_window_seconds": 0.25,
+    "dynamic_minimum_history_seconds": 0.8,
+    "oscillation_minimum_turning_points": 3,
+    "turn_separation_seconds": [0.14, 1.3]
+  },
+  "candidates": {
+    "MOVE_LEFT": "Anatomical left arm: horizontal elbow held approximately stationary, repeated wrist flexion/extension with lateral displacement; other arm down. Palm direction unverified.",
+    "MOVE_RIGHT": "Anatomical right arm: horizontal elbow held approximately stationary, repeated wrist flexion/extension with lateral displacement; other arm down. Palm direction unverified.",
+    "HOIST_UP": "One wrist circles above a forehead proxy derived from the nose: at least 0.9 turn, consistent direction, approximately circular radius; other arm down. A simple vertical wave is rejected. Palm and preliminary gesture unverified.",
+    "HOIST_DOWN": "Repeated vertical strokes from near shoulder level downward, with small lateral displacement; other arm down. Palm-down orientation and preliminary gesture unverified.",
+    "STOP": "A straight, approximately horizontal arm held still; other arm down. Palm-up shape is unverified, so this may also be an unrelated extended arm. Candidate outranks older travel-cycle history.",
+    "EMERGENCY_STOP": "Both wrists raised on their anatomical sides with repeated large, fast lateral sweeps. Candidate has highest detection priority but is not an emergency-stop input or safety mechanism.",
+    "WORK_COMPLETE": "Both forearms cross above a forehead proxy and remain still. Full hand pose and actual operational completion are unverified."
+  },
+  "drop_history_when": [
+    "Missing, occluded, clipped, nonfinite, implausible body geometry",
+    "Zero, multiple, or invalid people count",
+    "Non-increasing, invalid or stale timestamp",
+    "Abrupt shoulder-center, body-scale or anatomical-axis change"
+  ],
+  "neutral": "At least 0.5 seconds of clearly visible arms-down posture. Dropout and ambiguity never count as neutral.",
+  "limitations": [
+    "All thresholds are provisional and have only synthetic trajectory tests.",
+    "Front-facing, mostly image-plane upper-body movements assumed. No guarantee for depth motion, oblique view, self-occlusion or gloves.",
+    "Hand landmarks may be supplied for future integration but are currently not interpreted. They cannot silently promote a candidate to a verified signal.",
+    "No identity tracking across people, calibrated uncertainty, real-world error rate or standards-conformance verification.",
+    "No G1 motion mapping, SDK/DDS call, crane command or physical emergency-stop function."
+  ]
+}

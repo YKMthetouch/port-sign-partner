@@ -1,0 +1,4 @@
+# Additions to the existing integrations/motion_rl isolated environment.
+# Base versions remain recorded in integrations/motion_rl/requirements.lock.txt.
+scipy==1.18.1
+opencv-python-headless==5.1.0.95

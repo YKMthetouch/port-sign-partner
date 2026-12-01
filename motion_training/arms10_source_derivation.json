@@ -1,0 +1,47 @@
+[
+  {
+    "source": "arms_dataset.py",
+    "destination": "arms10_dataset.py",
+    "source_sha256": "4fe8f3d3792b7da56c4ff04129bd008035aaf110bbbd1e3f687589835feb2e58"
+  },
+  {
+    "source": "arms_env.py",
+    "destination": "arms10_env.py",
+    "source_sha256": "d5dd388c19547d5d8ff3a71fd9de65736c3c24d01aadea0fd2b65f348525f38f"
+  },
+  {
+    "source": "arms_evaluation.py",
+    "destination": "arms10_evaluation.py",
+    "source_sha256": "704dbe1a4f08ce2fa47ffb8684da235c2d83e15364dbb54b962a9d5c4ad77b88"
+  },
+  {
+    "source": "train_arms.py",
+    "destination": "train_arms10.py",
+    "source_sha256": "25e14829d66f59f3f82281d7ff78001ae6d8e09624b6542f71dbbe7cfbe7f02e"
+  },
+  {
+    "source": "arms_replay.py",
+    "destination": "arms10_replay.py",
+    "source_sha256": "3dee095a5af35dbe0a161d5afd322e7a1540b0903da90f897a3bb002a022942a"
+  },
+  {
+    "source": "arms_handoff.py",
+    "destination": "arms10_handoff.py",
+    "source_sha256": "afdb68f71d00459c7676b049f453769bb9a17bc94d2a3d387664d1ec4fe9aa6e"
+  },
+  {
+    "source": "export_arms.py",
+    "destination": "export_arms10.py",
+    "source_sha256": "5ad8f9122ea13627a306d8e353294a528e39ca87ef50605c9e5c3cf2946cc71f"
+  },
+  {
+    "source": "arms_fidelity.py",
+    "destination": "arms10_fidelity.py",
+    "source_sha256": "1da482abe3d6fc458bd27d0df09cdc153910ad89d44e46579614ca5b44ef2a17"
+  },
+  {
+    "source": "render_arm_comparison.py",
+    "destination": "render_arms10_comparison.py",
+    "source_sha256": "eda4c6da9bd3b12d921a8449b726d32dd266fefbd397d4356af465f48c471253"
+  }
+]

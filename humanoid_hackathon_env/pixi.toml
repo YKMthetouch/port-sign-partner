@@ -1,0 +1,20 @@
+[workspace]
+authors = ["GAI-313 <nakatogawagai@gmail.com>"]
+channels = ["conda-forge", "robostack-staging"]
+name = "humanoid_hackathon_env"
+platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
+version = "0.1.0"
+
+[tasks]
+verify-sdk = "python -c \"import cyclonedds, numpy, cv2, unitree_sdk2py; from unitree_sdk2py.core.channel import ChannelFactoryInitialize; print('unitree_sdk2py & cyclonedds loaded successfully!')\""
+sample-tts = "python samples/sample_tts.py"
+sample-walk = "python samples/sample_walk.py"
+
+[dependencies]
+python = "3.10.*"
+numpy = ">=1.26"
+opencv = ">=4.8"
+
+[pypi-dependencies]
+cyclonedds = "==0.10.2"
+unitree_sdk2py = { git = "https://github.com/unitreerobotics/unitree_sdk2_python.git" }

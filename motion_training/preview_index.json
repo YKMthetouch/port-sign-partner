@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "previews": {
+    "2611280003_1": {
+      "archive_sha256": "b81b618cfc33b96119f74509870fbc321e557ac950ddb31d873dc7c8208d77f9",
+      "path": "capsules_20261128_v2/2611280003_1/body_preview.json"
+    },
+    "2611280004_2": {
+      "archive_sha256": "c04fed08b9f418fb9efbb04dfbc6195052129343f86cf4500c9a21a8b631c597",
+      "path": "capsules_20261128_v2/2611280004_2/body_preview.json"
+    },
+    "2611280005_3": {
+      "archive_sha256": "9048a54d747920e6bb2af3d1f1eaea22a80ed37daf6b56cba1cb00aeaf722c7c",
+      "path": "capsules_20261128_v2/2611280005_3/body_preview.json"
+    },
+    "2611280006_4": {
+      "archive_sha256": "a699095a20d2c958545884e86a3b5e9eb268e053f38996612462cf78daf8f3ed",
+      "path": "capsules_20261128_v2/2611280006_4/body_preview.json"
+    },
+    "2611280008_6": {
+      "archive_sha256": "ce28b56d17a4bb1af4236ef166affd7a069ef1c855105c352fde760e71e9d31c",
+      "path": "capsules_20261128_v2/2611280008_6/body_preview.json"
+    },
+    "2611280009_7": {
+      "archive_sha256": "a9f07f8a07536487dcff00370102192fd3308f00c9c8490b7b023286b2ebacf8",
+      "path": "capsules_20261128_v2/2611280009_7/body_preview.json"
+    }
+  }
+}

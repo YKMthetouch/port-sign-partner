@@ -1,0 +1,8 @@
+{
+  "task": "handsign_support",
+  "instruction": "港湾の合図支援を始めるため、右腕と両腕のハンドサインを受け付け、関西弁で案内する設定を提案してください。",
+  "persona": "kansai",
+  "voice": "haruka",
+  "speech_rate": "normal",
+  "signals": ["CALL", "DONE"]
+}

@@ -1,0 +1,15 @@
+{
+  "commit": "952431b5f0021a9e26906f5b385a9ddba1779504",
+  "files": [
+    {
+      "file": "mcp_adapter.py",
+      "source": "https://raw.githubusercontent.com/dimensionalOS/dimos/952431b5f0021a9e26906f5b385a9ddba1779504/dimos/agents/mcp/mcp_adapter.py",
+      "sha256": "36e5b3c4b03507f2321cb3ab5dccc324d3ef9bd83bee7f24b8e86bee16ae6522"
+    },
+    {
+      "file": "LICENSE.dimos",
+      "source": "https://raw.githubusercontent.com/dimensionalOS/dimos/952431b5f0021a9e26906f5b385a9ddba1779504/LICENSE",
+      "sha256": "5a3291882fbdcff9877408cc0f2c9858193b497c33ad2a86d9919c9db135676e"
+    }
+  ]
+}

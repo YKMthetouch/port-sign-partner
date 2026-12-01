@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Retargeted G1 motion reference for simulation preprocessing",
+  "type": "object",
+  "required": [
+    "format",
+    "robot",
+    "fps",
+    "units",
+    "coordinates",
+    "joint_reference",
+    "joint_names",
+    "source",
+    "frames"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "g1_motion_reference/v1"
+    },
+    "robot": {
+      "const": "unitree_g1_29dof_rev_1_0"
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 240
+    },
+    "units": {
+      "const": {
+        "angle": "rad",
+        "distance": "m",
+        "time": "s"
+      }
+    },
+    "coordinates": {
+      "const": "right_handed_z_up_x_forward"
+    },
+    "joint_reference": {
+      "const": "absolute_model_angle"
+    },
+    "joint_names": {
+      "type": "array",
+      "minItems": 29,
+      "maxItems": 29,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "left_hip_pitch_joint",
+          "left_hip_roll_joint",
+          "left_hip_yaw_joint",
+          "left_knee_joint",
+          "left_ankle_pitch_joint",
+          "left_ankle_roll_joint",
+          "right_hip_pitch_joint",
+          "right_hip_roll_joint",
+          "right_hip_yaw_joint",
+          "right_knee_joint",
+          "right_ankle_pitch_joint",
+          "right_ankle_roll_joint",
+          "waist_yaw_joint",
+          "waist_roll_joint",
+          "waist_pitch_joint",
+          "left_shoulder_pitch_joint",
+          "left_shoulder_roll_joint",
+          "left_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "left_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_shoulder_pitch_joint",
+          "right_shoulder_roll_joint",
+          "right_shoulder_yaw_joint",
+          "right_elbow_joint",
+          "right_wrist_roll_joint",
+          "right_wrist_pitch_joint",
+          "right_wrist_yaw_joint"
+        ]
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "capture",
+        "retarget_method",
+        "synthetic"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "capture": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "retarget_method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 72000,
+      "items": {
+        "type": "object",
+        "required": [
+          "root_position",
+          "root_quaternion_xyzw",
+          "joint_positions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "root_position": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          "root_quaternion_xyzw": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number"
+            }
+          },
+          "joint_positions": {
+            "type": "array",
+            "minItems": 29,
+            "maxItems": 29,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Run motion_contract.py for finite values, quaternion norm, duration and derivative checks. This schema does not validate physical feasibility or permit robot execution."
+}

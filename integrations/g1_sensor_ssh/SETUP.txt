@@ -1,0 +1,88 @@
+G1 読み取り専用センサー SSH 中継 — 2026-11-28
+
+最終実機デモ（2026-11-29）ではカメラとLiDARの連続表示を確認しました。
+別機体の接続保証ではありません。機体のホスト鍵・認証・カメラデバイス・
+ROS 2トピックは現場の情報で確認してください。
+SDKのVideoHub画像経路へ自動で切り替える実装ではありません。
+
+構成
+  PC: integrations/g1_sensor_ssh/.venv/Scripts/python.exe (Python 3.12)
+      Paramiko 5.1.0。完全な依存版は requirements.lock.txt。
+  Robot: 既存 /usr/bin/python3、cv2、必要なら既存 rclpy のみ。
+  新規インストール、sudo、ドライバー起動、設定変更、収録ファイル作成なし。
+  送信する Python は SSH stdin から RAM で実行、アプリの画像・点群記録なし。
+  RGB 最大 640x480、JPEG 1 MiB、配信 2〜5 fps（既定 3）。
+  点群は最大 512 点の表示用間引き。計測・停止保証用の点群ではありません。
+
+呼び出し側 API (gesture_lab を Python import path に入れる)
+  G1SensorSource(mode='live', interface_address='192.168.123.99',
+      transport='ssh', ssh_config_path='.../config.example.json')
+  source.start() / source.snapshot() / source.frame() / source.stop()
+  source='live_ssh'。起動だけではセンサーを検証済みとしません。
+  snapshot.camera/lidar は別々に live/unavailable/stale を持ちます。
+  SDK や fixture への自動フォールバックはありません。
+
+接続時の設定
+1. config.example.json は秘密情報を含まず、そのまま読み込めます。
+   host は既知の G1 192.168.123.164、port 22、user unitree、UID 1000。
+2. 使用する機体のSSHホスト鍵を管理者などの独立した経路で照合し、
+   リポジトリ直下の .local/g1_known_hosts に登録してください。
+   config.example.jsonはこの相対パスを参照します。
+   他の機体・PCで得たホスト鍵は配布していません。RejectPolicyを使い、
+   未知・不一致の鍵を自動承認しません。既存の ~/.ssh は変更しません。
+3. 認証は G1_SENSOR_SSH_PASSWORD という当該 PC プロセスの環境変数、
+   または config.key_file に指定した既存秘密鍵で行います。
+   パスワードをチャット、config、コマンド引数、ログに入れないでください。
+   PowerShell 起動側で Read-Host -AsSecureString による非表示入力を使い、
+   アプリ終了時に環境変数を削除します。パスワード自動取得は行いません。
+   SSH agent と既定鍵探索は無効。未知の認証情報を推測しません。
+4. ros_setup=null でまず接続すると、snapshot.available_ros_setups に
+   /opt/ros/{foxy,galactic,humble,iron,jazzy,kilted}/setup.bash の存在一覧が出ます。
+   ROS が import できないときはその既存ファイルを config.ros_setup に明示し
+   再起動できます。ユーザーの .bashrc を実行せず、任意の setup は受け付けません。
+   ROS が無くてもカメラは独立して継続します。
+5. LiDAR は既存 ROS 2 graph の PointCloud2 のみ。
+   lidar_topic='auto' は /livox/, /lidar/, /utlidar/ 系の候補が一つだけなら選択。
+   複数候補または非 PointCloud2 なら利用不可として候補一覧を返します。
+   特定トピック指定も実際の discovery と型一致が必須。
+   Livox CustomMsg を PointCloud2 と誤認しません。
+   native frame を保持し、座標変換や「これが G1 の LiDAR」という確証は
+   自動で付けません。sensor_kind_verified=false は実機配置の確認が必要です。
+
+時刻・停止
+  ロボットと PC の monotonic clock の値を直接比較しません。
+  ロボット側のサンプル経過時間と heartbeat 往復時間の上限を差し引き、
+  PC 時計上の保守的な時刻に換算します。往復上限 1 秒を越えた場合は stale。
+  同一サンプル番号の再配信では時刻を更新しません。2 秒を越えるサンプルは
+  stale となり画像取得と人検知入力に渡しません。
+  リモートは heartbeat が 3 秒停止したら終了。掃除処理が固まっていても
+  さらに 1 秒後に当該一時プロセスを終了。既定 session 上限は 3600 秒。
+  自動再接続はしません。通信切断後は画面で再起動してください。
+  全体は案内用の監視であり、安全制御、衝突回避、緊急停止を保証しません。
+
+読み取り専用の意味
+  カメラ取得、ROS discovery、PointCloud2 subscribe のみを行い、運動・音声・
+  制御用 publisher や parameter set は作りません。ROS framework の discovery
+  通信と parameter-event entity は生成され得るため、ネットワーク送信ゼロを
+  意味しません。rosout と外部ログを無効にし、Python bytecode 作成を無効にします。
+  このアプリは遠隔ファイル保存を要求しません。任意の ROS library の内部動作まで
+  実機計測で検証したわけではありません。
+
+オフライン試験
+  gesture_lab から:
+  ../integrations/g1_sensor_ssh/.venv/Scripts/python.exe -m unittest tests.test_sensor_ssh -v
+  SDK と既存周辺監視を含む回帰:
+  ../humanoid_hackathon_env/.pixi/envs/default/python.exe -m unittest discover -s tests -p test_sensor*.py -v
+  fake SSH / synthetic cv2 / 不足認証での実 worker 拒否を使用。
+  これらを実機配信成功とは記録しません。
+
+一次資料
+  Paramiko SSHClient / RejectPolicy:
+  https://docs.paramiko.org/en/stable/api/client.html
+  Livox 公式 ROS 2 driver (PointCloud2 と CustomMsg は別フォーマット):
+  https://github.com/Livox-SDK/livox_ros_driver2
+  ROS 2 rclpy 公式 node (sensor subscription と node の framework 動作):
+  https://github.com/ros2/rclpy/tree/humble
+  reference/sources.json に source commit / SHA256 と同梱ソース・ライセンスがあります。
+  Livox driver の /livox/lidar は公式例の既定値であり、借用 G1 のトピックを
+  確認したものではありません。朝の read-only discovery で確定します。

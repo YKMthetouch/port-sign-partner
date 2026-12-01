@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "profile": "provided_recordings_v1",
+  "labels_confirmed": false,
+  "labels": {
+    "2611280003_1": "MOVE_LEFT",
+    "2611280004_2": "MOVE_RIGHT",
+    "2611280005_3": "HOIST_UP",
+    "2611280006_4": "HOIST_DOWN",
+    "derived_stop_from_2611280005_3_f486": "STOP",
+    "2611280008_6": "EMERGENCY_STOP",
+    "2611280009_7": "WORK_COMPLETE"
+  }
+}

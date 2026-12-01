@@ -1,0 +1,2 @@
+# Model/source manifests contain byte-level hashes. Preserve original line endings.
+* -text

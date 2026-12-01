@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "host": "192.168.123.164",
+  "port": 22,
+  "username": "unitree",
+  "known_hosts": "../../.local/g1_known_hosts",
+  "key_file": null,
+  "password_env": "G1_SENSOR_SSH_PASSWORD",
+  "device": "/dev/video4",
+  "fps": 3,
+  "lidar_topic": "auto",
+  "ros_setup": null,
+  "expected_uid": 1000,
+  "session_seconds": 3600
+}
